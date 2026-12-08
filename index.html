@@ -1,0 +1,1580 @@
+#tes
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoia Coffee — Sistem Inventaris & Manajemen Stok</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f5f5f4;
+            color: #1c1917;
+        }
+        .hidden { display: none !important; }
+        .login-bg {
+            background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- HALAMAN LOGIN -->
+    <div id="loginScreen" class="login-bg min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAb8BvwMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABgcBBAUCA//EAEkQAQABAwMCAwUDCAQKCwAAAAABAgMEBQYREiEHMUETIlFhcRSBkQgVMkJSobGzI2Ki0RYkNDY3OHJzdMMlJkRUVWR1g4SUsv/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwC8QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHi7XTbomuuqKaaYmZmZ4iI+L1KvfETe2pbS1bTurSYyNEu+7k35nmZmf1afhMR37+fkCT7e3TpG5KcirRs63kRj3PZ3Ip84n0nj9mfSfV3FK521Mq3qOJvDwsybVVGVVEXsXmPZ9578/1f2qfOPTzXLj+09jb9tFHtemOvo8ueO/HyB9QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYnyBkUrujxg1nRt1Z2jYmlYeVRYv+ytzPX11+XbiJ8+/wb1jxJ3vdtU107Bv1RV69VdP7pp7AtwVNPiPvemmZnYN6IiOZmbtXEf2X32D4maxvLW/sVrQsexj2qevJyPtFVXs6fSIjp7zPp9JBaQrm/wCIObn78ja+2sHGyabU8ZeZdqqmm3x+nxEfDtHn3lYlHPTETMTPxgHoAAHwycqzi2Zu5F2i3bjjmqqeI7zxAPuIlvrfembMxKLmb1X8q7EzYxbcxFVfzmfSPn/FD8bdHihrtmMrS9vYWHj1d6IyInqqj0n3p5/dALc5ZVBPiduTbWZZsb527FnGu1dNOVjTPHPr27xV9OYn6rPwNZwNQ06xqGJlWrmLf49ncie0zPp9fQHQHmmrl6AAAamp6di6pg3sLPs0Xsa9TNNy3XHMTDantCA7l8QMjRd/6VtijT7V23nex5yKrsxNHXXNM9uO/HAOvsnZeBs7FysfTrl+unIvTcqm7Xzx8IiPlHr5yk8INVvm/T4k07S+wW5tVW4r+0zdnq/R5/R4ToAAAAARrd29tH2nZoq1K/M37sc2sa1HVcufSEKveIO/Myfa6RsWujGnvT9oqqmqY+P6vH0BbQqfbfi5kV63To27tI/NeVXVFFNymauIqmeIiqmrvEfPlOY3ThWtxU6DnRXi512nrx4ufoZFP9Sr1nt5eYO+AAAAAAAAAAAAAAAAAAAAAAAAxLICEbE25ZxtS1rXsizE52dn3emuqnmaLVNU0xEfDnjn8E1ntHzZnyRnf268faGg3c+971+vm3jWuf07kx2+6POQQ/xh3Xf67O0NB6rup6jMUXeif0KJ/V+Uz+6OXP1/Is+GWzMXbui8Xtf1L3bldEe9Mz2mrj8Iph8diYNvbej53iJu+quvOy4muxTXPve95cc/rVcREfCH38LtBzN0a/f35uKJqm5XP2KzV5U+nVHypjtHx7yCXeFezY2noVM5MRVqeXxdyrnnMTPlRz8v48pwxHbzZAABiqeI5Vboes1by8Rs29Xc/wCh9v082bfPu13uZj2k/OOJ4+Cx9Xu1WNKzb1Ec1W7FyuI+cUz/AHKP8GKujY288nmZuzb7z6z/AEdfr94PXh1j07/8R9U3Fqce3xsKqKseiuO0czMW44n4RHP1XxFKn/ybaY/MGr19uZy6Y/sQuIHN17SMTXNLyNO1C3FyxfpmmYn0n0mPnCl/CGarOtbh2Lq0zXYri5FNNUeVdM9NUx8OY4n7l8yojR/6D8onOptx2quXOfvtxIJj4SbryNS+37c1e7NzVNJrqt+0rnmq7bpq6eZ+cT2n6wsdRe1+vF/KD1W1antdqvxVEesTTFX8eF5wDIAMT5KP8RP9O22P/i/za14T5KP8RP8ATttf6Yn82sG3d/1ibX/DR/Llcymbv+sTa/4b/lyuYAAAnyGJniARzRtoadp+s5us3ZuZmpZV2quMnJ4qqtUz5UUfCI8uyR9Pbu0MbV8DLzMjExsm3dvY3Ht4onmLc/CqfKJ+Sv8AXfF7EsatVpW3NLyNay6auKptTxb59eOImZ4+PkDR/KL0+zVt/T9RinjJs5PRFyPPpmJ7c/WIc3xYy66dG2Pq3VP2mKrdfXH+zTMuX4q7k3Lq+2rePru169LsRkxVTfm71RM8T24+Lc8Xf8xdlfS3/LpBeePc9rYt3P2qYn9z6tbTv8gxv91T/BsgAAAAAAAAAAAAAAAAAAAAAAAxMg+OZlWMTGu5GTdptWbVM1V11eVMR6qP0q1e8V97XNWz6Jt7b0yZi3bu9oq9Yp+HM8c1fCOzoeKev5u6tesbG21X1VVVc51ymfdj16Zn4U+c/g0PEzXMPZW28bZW27kU36qP8cvUz73TPnzP7VU+fwgGNVu3vFje9rScCqaNuaVPNy5T2ivjtzH18qfhHMrvwsWzhYtrFxbVFqxZoii3bojiKaYjtEQpHYXiLsvaGgWsCzZzq8ir38m9FiP6S5Md/Xyjyh38nx223btzOPh6jer9KeimmPxmQWBrGs29My9Mxpo67uoZUY9FMTxx7s1TV90Q60eSidkbpzt+eLGDmZNMWcXAs3rljGpnmKImnp5n4zPV5r3AAB8si1F6zctVR7tdM0z9JUr4S6bcwb29do5EcX5o4oiZ844qpif30rvRbV9tf9Ysbcml8W9QtUexv0c8U5Nr4T/Wj0n7gV7+Tjl+yta5pd2Jou2rlF2aavP1pn8JhdUTypbeGh6vsfd07y2zjTkYN+Z+24tMfo9X6XMR6T58+kpFpvjTtHKsU15V/Iw7sxzVbuWZq4++nmJBY1UxwojYU/nvxw1jU7HM2LM3quur6xRDqbq8W6dYs1aRsbEy8rOyY6Iv+ymOiJ7e7T589/OeIh2tgbAzNt7YybE3qLWralxGTkR702KOJ7U/GY/j9AcXww0+vWvEvcm6uj/EqLt6zj1T511TVEcx8opj+0uSPJz9C0jC0PTbOn6dZi1j2aeKaeeZmfWZn1mfOZdEAAGJUj4jUVU+Oe1a5iemr7LET8eL1X9671X+L2iZNOo6FuvDt1XfzRk0V5NFMcz7KK4q6vu4/eDk3u35RNrn/u3/AC5XNHeFF+KEZOjb30bfmnUTk6dVRbmq5b7xzHPMT9aZ7T8eyxsDxI2lm4tu9b1rGpqr44s1zMXImf1enjmZ+gJcPNFXVETHlMcvQCI+Kes5Gh7G1PNw6poyOmm1brjzpmuqKefu5S5xd36DZ3Lt3N0i/V0U5FHEVfs1RPNM/dMQCpbd2vbvgJGXiVzTlapc/pb0T73v1TEzM/HphL/BPb2Jpmz8TUaLVE5moU+0uXePe6ee1PPw7OLpO3c7UtgZ2xNaszjaliTVXh1zH9Hdpirqpqpq8pjnmJ9Y5c3w48RLG08Wdsbwov4VzDqqptXa7c1RTHM+7VEd/pMcxIO9+UPE/wCBNjv/ANso/hKM+Lv+Ymyv9m3/AC6Txk3xpG5tu0YeiTfybdrJpquZXsaqbUTxPFPM+cvPjFXxsDZtVM88W6Jif/agF5ad/kGN/uqf4Nlwdm6/g69oOFlYORRc6rNMVUdUdVFURxMTHpPLuxIMgAAAAAAAAAAAAAAAAAAAAAMTET5sgNLE0rT8K5Vdw8HGsXKuequ3appmrnz5mPNi5pGm3rlV29p+JcuVd6q67NM1T9Z4bwDn/mPSP/C8L/69H9zzXoGjVxxXpOBVHwnGo/udIBz8HRNK0+/N/A03Exr0x0zXZs00Tx8OYh0AAAAY4hkB5mmJ84cDO2PtfPvTey9BwLl2fOr2MRM/gkIDm6ToWlaNbmjStOxcSmfP2NuKefrLo8QyAAAAAMVUxV2mIn6sgNK3pWBaxLuJRh2YxrszNdjp5onnz93yaenbV0DS7/2jT9Hwce95xct2KYqj6T6OyAxEcMgAADx0U888Ry5+qbf0fV+n86aZiZc0/ozesxVMffLpgOZO39HnDtYc6Xhzi2quuizNmmaKavjx5cvtlaTp2ZZt2MvAxr9q1HFui7apqpo+kT5N0BycXbOh4eVTlYek4ePkUfo3LVmKZj8PrLqwyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj269xXNGnCxMLE+26pn3Jt4uN19MTxHNVVU+lMduZ+YJBycuFoORuO5k1067h6fZs9HNuvFv1VzNXPlMTEenq2Nza5jbe0bI1LLiqqi1ERFFH6VdUzxTTHzmQdXmGUFy9x7q0nC/Oms6Jh06fRxVkUY2TNd+xR61cdPFXHrEfvTSxfoyMa3es1xXbuURVRXE9pifIGhre4NL0Ki1XquXTYi7V026eJqqrn5RHeW1puoY2p4VrMwrk12L0c0VTTNPMfSe/orrXr2v3PFPAjFwdPuVWcC/OLRev1RE09VMTVPFPar5QsimbtOJEzbo9vFHemJ93q48ufhyDl6vuzRNHzKcPUM2KMmqIq9lTRVXVET5TMUxPH3u1TVFVMVR5THMKx2nc3Bc3vuW5VgadMzl2aMqZv1TNun2ccRR7vftPPp35WTk37WJi3ci/VFFm1RNddU+VNMRzMg+3MMoJRujc2Xplet4OhYs6XFM3bVq7fmnIu2o/WinjiJmOZiJn8Et0XU8fWNLxdRw6pqsZNqLlEz58T8QbvJyjG4Nx5mPrVjQ9DwreXqV21N+ub1zot2LXPHVVMd+ZnniPkaBuLOu61f0PXsOzi6hRZjItVWbnVbv2+eJmnnieYnzgEoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQTe138z7r29uHKoqnTsem9jZN3pmYse06emufhHaYmfTsnbxct0XKZouUU1U1RxNNUcxIOVpO4tF1bJnH0nU8TMu0UddVNi7Fc0x8Z4cfxOxMrJ2zF/CsVZFzCyrOXNiiOarlNuuKpiPnxCT42BiYkzOLi2LM1efsrcU8/g2OOwIDureuhZ21cuzpWfYzs3NsVWsbEsVdV2uuqOIiaY7xxz358kr2xgV6XtzS9Pu1TVcxsS3aqn4zFMRLat6dh2r837WJYovT53KLVMVT9/HLZBCs3/S5pn/AKRf/wD3QmvEPE2LU3ovTaom7EdMV9MdUR8OXv0BC9n8f4Z70j/zln+TSkG6cC7qm2dV0+xMRdysO7ZomfjVTMR/F0bdm3brruUW6Ka7k811RTETVPz+L6T3gFN7dtbKr0THt61rWbpufZt+yysPI1e7am3XHaY6Zqjt8OIWdtbF07D0DCs6LM1afFqJx6pqmrmie8TzPf1bd7TcG/d9rfw8e5c/brtU1T+Mw2qaYpiIpiIiPSAVbvDA07E8RPzhuK/lYumZ2DRatZdjIrs0W7tEzzTXVT5cxMcc9nY2rgbOncH2rQdVr1DUbViqmavt9WR0W5mOfOZ9U2vWLV+3Vbv26LlurzorpiYn7peMbCxcSJjFxrNmJ8/Z24p5/AH3jyZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z" alt="Logo Zoia Coffee"
+                     class="w-16 h-16 object-cover rounded-2xl mx-auto mb-3 shadow-sm border border-stone-200">
+                <h1 class="text-2xl font-bold tracking-tight text-stone-900">ZOIA COFFEE</h1>
+                <p class="text-sm text-stone-500 mt-1">Sistem Inventaris &amp; Manajemen Stok</p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-2">Masuk Sebagai</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="roleRadio" id="roleBarista" value="barista" checked class="peer sr-only">
+                            <div class="border-2 border-stone-200 rounded-xl p-3 text-center transition peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white hover:border-stone-400">
+                                <div class="text-sm font-semibold">Barista</div>
+                                <div class="text-[11px] opacity-75 mt-0.5">Operasional &amp; Stok</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="roleRadio" id="roleOwner" value="owner" class="peer sr-only">
+                            <div class="border-2 border-stone-200 rounded-xl p-3 text-center transition peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white hover:border-stone-400">
+                                <div class="text-sm font-semibold">Owner</div>
+                                <div class="text-[11px] opacity-75 mt-0.5">Laporan &amp; Restock</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="userNameInput" class="block text-xs font-semibold text-stone-700 mb-1">Username</label>
+                    <input type="text" id="userNameInput" placeholder="Masukkan username barista..."
+                           class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-800">
+                    <p id="nameErrorMsg" class="text-xs text-red-600 mt-1 hidden">Username wajib diisi!</p>
+                </div>
+
+                <div>
+                    <label for="passwordInput" class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="passwordInput" placeholder="Masukkan password..."
+                               class="w-full px-3.5 py-2.5 pr-16 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-800">
+                        <button type="button" id="togglePwBtn"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-500 hover:text-stone-800 px-2 py-1">
+                            Lihat
+                        </button>
+                    </div>
+                    <p id="loginErrorMsg" class="text-xs text-red-600 mt-1 hidden">Password salah! Silakan coba lagi.</p>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm py-2.5 rounded-xl transition shadow-sm">
+                    Masuk ke Sistem &rarr;
+                </button>
+
+                <!-- <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-center">
+                    <p class="text-xs text-stone-500 mb-2">Akses Cepat Demo (Klik untuk masuk otomatis):</p>
+                    <div class="flex gap-2 justify-center">
+                        <button type="button" id="btnDemoBarista"
+                                class="px-3 py-1.5 text-xs font-semibold bg-white border border-stone-300 rounded-lg hover:bg-stone-100 text-stone-800 transition">
+                            Demo Barista
+                        </button>
+                        <button type="button" id="btnDemoOwner"
+                                class="px-3 py-1.5 text-xs font-semibold bg-white border border-stone-300 rounded-lg hover:bg-stone-100 text-stone-700 transition">
+                            Demo Owner
+                        </button>
+                    </div>
+                </div> -->
+            </form>
+
+            <p class="text-center text-xs text-stone-400 mt-6">&copy; 2026 Zoia Coffee &bull; Internal Inventory System</p>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appScreen" class="hidden min-h-screen flex flex-col">
+        <!-- Navbar -->
+        <nav class="bg-stone-900 text-white sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+                <button type="button" id="navBrandBtn" class="flex items-center gap-2.5 text-left focus:outline-none">
+                    <img src="data:image/jpeg;base64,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" alt="Logo Zoia"
+                         class="w-8 h-8 object-cover rounded-lg">
+                    <span class="font-bold text-base sm:text-lg tracking-tight">ZOIA INVENTORY</span>
+                </button>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" id="btnAddBahanNav"
+                            class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <span>+ Tambah Bahan Baru</span>
+                    </button>
+
+                    <button type="button" id="btnBackDashboardNav"
+                            class="hidden border border-stone-600 hover:bg-stone-800 text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg transition">
+                        &larr; Dashboard
+                    </button>
+
+                    <button type="button" id="btnSheetsConfig"
+                            class="border border-stone-600 hover:bg-stone-800 text-emerald-300 text-xs px-2.5 py-1.5 rounded-lg transition"
+                            title="Hubungkan ke Google Sheets">
+                        DB Sheets
+                    </button>
+
+                    <span id="activeRoleBadge"
+                          class="bg-stone-100 text-stone-900 text-xs font-semibold px-2.5 py-1.5 rounded-lg hidden sm:inline-flex items-center"></span>
+
+                    <button type="button" id="btnLogout"
+                            class="border border-stone-600 hover:bg-stone-800 text-stone-200 text-xs sm:text-sm px-2.5 py-1.5 rounded-lg transition">
+                        Ganti Akun
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- VIEW 1: DASHBOARD UTAMA -->
+        <main id="dashboardView" class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
+            <!-- Banner Notifikasi Stok Kritis -->
+            <div id="stockAlertBanner"
+                 class="hidden bg-red-50 border border-red-200 text-red-900 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm flex-shrink-0">!</span>
+                    <div>
+                        <div class="font-bold text-sm">Peringatan Stok Kritis!</div>
+                        <div id="alertBannerText" class="text-xs text-red-700"></div>
+                    </div>
+                </div>
+                <button type="button" id="btnFilterCritical"
+                        class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                    Lihat Item Kritis
+                </button>
+            </div>
+
+            <!-- Ringkasan Statistik -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-stone-200">
+                    <div class="text-xs font-semibold text-stone-500">Total Item Bahan</div>
+                    <div class="text-2xl font-bold text-stone-900 mt-1" id="statTotal">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-stone-200 border-l-4 border-l-emerald-500">
+                    <div class="text-xs font-semibold text-stone-500">Stok Aman</div>
+                    <div class="text-2xl font-bold text-emerald-600 mt-1" id="statAman">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-stone-200 border-l-4 border-l-amber-500">
+                    <div class="text-xs font-semibold text-stone-500">Stok Menipis</div>
+                    <div class="text-2xl font-bold text-amber-600 mt-1" id="statMenipis">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-stone-200 border-l-4 border-l-red-500">
+                    <div class="text-xs font-semibold text-stone-500">Stok Habis</div>
+                    <div class="text-2xl font-bold text-red-600 mt-1" id="statHabis">0</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- KOLOM KIRI: PANEL AKSI -->
+                <div class="lg:col-span-5 space-y-5">
+
+                    <!-- ==================== PANEL BARISTA ==================== -->
+                    <div id="baristaPanel" class="hidden space-y-5">
+                        <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                            <div class="p-3 bg-stone-50 border-b border-stone-200 grid grid-cols-2 gap-2">
+                                <button type="button" id="tabUsageBtn"
+                                        class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-900 text-white transition">
+                                    Catat Pemakaian
+                                </button>
+                                <button type="button" id="tabUpdateBtn"
+                                        class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition">
+                                    Perbarui Stok
+                                </button>
+                            </div>
+
+                            <div class="p-5">
+                                <!-- UC-01: FORM CATAT PENGGUNAAN STOK -->
+                                <div id="usagePane">
+                                    <h2 class="text-base font-bold text-stone-900">Catat Penggunaan Bahan Baku</h2>
+                                    <p class="text-xs text-stone-500 mt-0.5 mb-4">Digunakan saat bahan baku terpakai untuk pesanan harian.</p>
+
+                                    <div id="usageFormError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-2.5 mb-3"></div>
+
+                                    <form id="formUsage" class="space-y-3.5" novalidate>
+                                        <div>
+                                            <label for="usageItemSelect" class="block text-xs font-semibold text-stone-700 mb-1">Pilih Bahan Baku</label>
+                                            <select id="usageItemSelect" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-800"></select>
+                                        </div>
+                                        <div>
+                                            <label for="usageQtyInput" class="block text-xs font-semibold text-stone-700 mb-1">Jumlah Pemakaian</label>
+                                            <div class="flex">
+                                                <input type="number" step="0.1" min="0.1" id="usageQtyInput" placeholder="Contoh: 100"
+                                                       class="w-full px-3 py-2 text-sm border border-stone-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                                <span id="usageUnitLabel" class="px-3 py-2 text-sm bg-stone-100 border border-l-0 border-stone-300 rounded-r-lg text-stone-600">unit</span>
+                                            </div>
+                                            <p id="usageCurrentHint" class="text-xs text-stone-500 mt-1">Stok tersedia saat ini: -</p>
+                                        </div>
+                                        <div>
+                                            <label for="usageNoteInput" class="block text-xs font-semibold text-stone-700 mb-1">Keterangan (Opsional)</label>
+                                            <input type="text" id="usageNoteInput" placeholder="Misal: Pemakaian shift siang"
+                                                   class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                        </div>
+                                        <button type="submit"
+                                                class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm py-2.5 rounded-lg transition">
+                                            Simpan Pengurangan Stok
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- UC-02: FORM PERBARUI JUMLAH STOK -->
+                                <div id="updatePane" class="hidden">
+                                    <h2 class="text-base font-bold text-stone-900">Perbarui Jumlah Stok</h2>
+                                    <p class="text-xs text-stone-500 mt-0.5 mb-4">Digunakan saat stok masuk baru atau penyesuaian cek fisik di bar.</p>
+
+                                    <div id="updateFormError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-2.5 mb-3"></div>
+
+                                    <form id="formUpdate" class="space-y-3.5" novalidate>
+                                        <div>
+                                            <label for="updateItemSelect" class="block text-xs font-semibold text-stone-700 mb-1">Pilih Bahan Baku</label>
+                                            <select id="updateItemSelect" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-800"></select>
+                                        </div>
+                                        <div>
+                                            <label for="updateTypeSelect" class="block text-xs font-semibold text-stone-700 mb-1">Jenis Pembaruan</label>
+                                            <select id="updateTypeSelect" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                                <option value="add">Tambah Stok Masuk (+)</option>
+                                                <option value="opname">Koreksi Stok Fisik / Stock Opname (=)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="updateQtyInput" class="block text-xs font-semibold text-stone-700 mb-1">Jumlah</label>
+                                            <div class="flex">
+                                                <input type="number" step="0.1" min="0" id="updateQtyInput" placeholder="Masukkan angka..."
+                                                       class="w-full px-3 py-2 text-sm border border-stone-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                                <span id="updateUnitLabel" class="px-3 py-2 text-sm bg-stone-100 border border-l-0 border-stone-300 rounded-r-lg text-stone-600">unit</span>
+                                            </div>
+                                            <p id="updateCurrentHint" class="text-xs text-stone-500 mt-1">Stok tercatat saat ini: -</p>
+                                        </div>
+                                        <div>
+                                            <label for="updateNoteInput" class="block text-xs font-semibold text-stone-700 mb-1">Keterangan Perubahan <span class="text-red-500">*</span></label>
+                                            <input type="text" id="updateNoteInput" placeholder="Misal: Belanja supplier / Hasil cek fisik bar"
+                                                   class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                        </div>
+                                        <button type="submit"
+                                                class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm py-2.5 rounded-lg transition">
+                                            Konfirmasi Pembaruan Stok
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Shift Assistant untuk Barista -->
+                        <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-stone-900 text-amber-400">
+                                    AI Shift Assistant
+                                </span>
+                                <button type="button" id="btnAiBarista"
+                                        class="text-xs font-semibold px-2.5 py-1 border border-stone-300 rounded-lg hover:bg-stone-100 transition">
+                                    Cek Kondisi Bar
+                                </button>
+                            </div>
+                            <p id="aiBaristaOutput" class="text-xs text-stone-600 leading-relaxed">
+                                Klik <strong>"Cek Kondisi Bar"</strong> agar AI merangkum bahan baku yang perlu diperhatikan sebelum pergantian shift.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ==================== PANEL OWNER ==================== -->
+                    <div id="ownerPanel" class="hidden space-y-4">
+                        <div class="bg-white rounded-xl shadow-sm border border-amber-200 overflow-hidden">
+                            <div class="bg-stone-900 text-white px-4 py-3 flex items-center justify-between">
+                                <div>
+                                    <h2 class="text-sm font-bold">Zoia AI Restock Advisor</h2>
+                                    <p class="text-[11px] text-stone-400">Analisis Prediksi Belanja &amp; Evaluasi Stok</p>
+                                </div>
+                                <button type="button" id="btnOpenApiModal"
+                                        class="text-xs px-2.5 py-1 border border-amber-400/50 text-amber-300 rounded-lg hover:bg-stone-800 transition">
+                                    API Key
+                                </button>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <p class="text-xs text-stone-500">
+                                    AI menganalisis ketersediaan bahan baku secara real-time untuk menentukan prioritas belanja ulang (restock).
+                                </p>
+                                <button type="button" id="btnRunAiOwner"
+                                        class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm py-2.5 rounded-lg transition">
+                                    Analisis Rekomendasi Restock AI
+                                </button>
+
+                                <div id="aiOwnerOutput"
+                                     class="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700 min-h-[110px] max-h-64 overflow-y-auto leading-relaxed">
+                                    <span class="text-stone-400">Belum ada analisis. Klik tombol di atas untuk meminta AI mengevaluasi stok Zoia Coffee saat ini.</span>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <input type="text" id="aiCustomQuestion" placeholder="Tanya AI (misal: Bahan sirup apa yang aman?)"
+                                           class="flex-1 px-3 py-1.5 text-xs border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                    <button type="button" id="btnAskAi"
+                                            class="bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                                        Tanya
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-200/70 border border-stone-300 text-stone-700 rounded-xl p-3.5 text-xs leading-relaxed">
+                            <strong>Mode Pemantauan Owner:</strong> Anda memiliki akses penuh memantau stok real-time dan riwayat perubahan antar-shift. Penambahan maupun pembaruan stok fisik hanya dapat dilakukan melalui akun Barista.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- KOLOM KANAN: DATA STOK BAHAN BAKU REAL-TIME (UC-03) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                        <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-sm font-bold text-stone-900">Data Stok Bahan Baku Real-Time</h2>
+                                <p id="lastSyncText" class="text-xs text-stone-500">Terakhir diperbarui: Baru saja</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <input type="text" id="searchStockInput" placeholder="Cari bahan..."
+                                       class="px-3 py-1.5 text-xs border border-stone-300 rounded-lg w-36 sm:w-44 focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                <select id="filterStatusSelect"
+                                        class="px-2.5 py-1.5 text-xs border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-800">
+                                    <option value="all">Semua Status</option>
+                                    <option value="kritis">Menipis &amp; Habis</option>
+                                    <option value="aman">Stok Aman</option>
+                                </select>
+                                <button type="button" id="btnSyncNow"
+                                        class="px-2.5 py-1.5 text-xs font-medium border border-stone-300 rounded-lg hover:bg-stone-100 text-stone-700 transition">
+                                    Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-stone-50 sticky top-0 border-b border-stone-200 text-[11px] font-semibold text-stone-500 uppercase">
+                                    <tr>
+                                        <th class="py-2.5 px-4">Nama Bahan</th>
+                                        <th class="py-2.5 px-3">Sisa Stok</th>
+                                        <th class="py-2.5 px-3">Min. Stok</th>
+                                        <th class="py-2.5 px-3">Status</th>
+                                        <th class="py-2.5 px-4 text-right">Detail</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stockTableBody" class="divide-y divide-stone-100 text-xs sm:text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Log Riwayat Aktivitas -->
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                        <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-stone-900">Riwayat Perubahan Stok Antar-Shift</h2>
+                            <button type="button" id="btnResetDemo" class="text-xs font-medium text-red-600 hover:underline">
+                                Reset Data Awal
+                            </button>
+                        </div>
+                        <ul id="activityLogList" class="divide-y divide-stone-100 text-xs max-h-56 overflow-y-auto"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- VIEW 2: TAMBAH BAHAN BAKU BARU (KHUSUS BARISTA) -->
+        <section id="addItemView" class="hidden max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-stone-900">Modul Tambah Bahan Baku Baru</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">Daftarkan item bahan baku baru ke dalam master data inventaris Zoia Coffee.</p>
+                </div>
+                <span id="totalRegisteredBadge" class="bg-stone-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+                    Total Terdaftar: 0 Item
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Form Registrasi -->
+                <div class="lg:col-span-6 bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                    <div class="bg-stone-900 text-white px-5 py-3">
+                        <h3 class="text-sm font-bold">Form Input Bahan Baku</h3>
+                    </div>
+                    <div class="p-5">
+                        <div id="addItemErrorAlert" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-2.5 mb-3"></div>
+
+                        <form id="formAddNewItem" class="space-y-4" novalidate>
+                            <div>
+                                <label for="newItemName" class="block text-xs font-semibold text-stone-700 mb-1">Nama Bahan Baku <span class="text-red-500">*</span></label>
+                                <input type="text" id="newItemName" placeholder="Contoh: Sirup Mint / Matcha Powder / Susu Greenfield"
+                                       class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="newItemCategory" class="block text-xs font-semibold text-stone-700 mb-1">Kategori Bahan</label>
+                                    <select id="newItemCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                                        <option value="Kopi">Kopi (Beans)</option>
+                                        <option value="Dairy">Dairy / Susu</option>
+                                        <option value="Sirup">Sirup</option>
+                                        <option value="Powder">Powder / Bubuk</option>
+                                        <option value="Pemanis">Pemanis / Gula</option>
+                                        <option value="Kitchen">Kitchen / Makanan</option>
+                                        <option value="Packaging">Packaging / Cup</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="newItemUnit" class="block text-xs font-semibold text-stone-700 mb-1">Satuan Ukur <span class="text-red-500">*</span></label>
+                                    <select id="newItemUnit" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                                        <option value="ml">Mililiter (ml)</option>
+                                        <option value="gr">Gram (gr)</option>
+                                        <option value="kg">Kilogram (kg)</option>
+                                        <option value="pcs">Pieces / Botol / Karton (pcs)</option>
+                                        <option value="pack">Pack</option>
+                                        <option value="roll">Roll</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="newItemStock" class="block text-xs font-semibold text-stone-700 mb-1">Jumlah Stok Awal <span class="text-red-500">*</span></label>
+                                    <input type="number" step="0.1" min="0" id="newItemStock" placeholder="Contoh: 1000"
+                                           class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg">
+                                    <p class="text-[11px] text-stone-500 mt-1">Stok fisik yang tersedia saat ini.</p>
+                                </div>
+                                <div>
+                                    <label for="newItemMin" class="block text-xs font-semibold text-stone-700 mb-1">Batas Minimum Peringatan <span class="text-red-500">*</span></label>
+                                    <input type="number" step="0.1" min="1" id="newItemMin" placeholder="Contoh: 300"
+                                           class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg">
+                                    <p class="text-[11px] text-stone-500 mt-1">Peringatan muncul jika stok &le; batas ini.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <button type="reset" class="py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-semibold rounded-lg transition">
+                                    Reset Form
+                                </button>
+                                <button type="submit" class="py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold rounded-lg transition">
+                                    Simpan Bahan Baku
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info & Daftar Bahan Terdaftar -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div id="addSuccessAlert" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-3.5 text-xs flex items-center justify-between gap-2">
+                        <span id="addSuccessText"></span>
+                        <button type="button" id="btnCheckInTable" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg flex-shrink-0">
+                            Cek di Tabel
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-4">
+                        <h3 class="text-sm font-bold text-stone-900 mb-2">Panduan Input Master Data</h3>
+                        <ul class="list-disc pl-4 text-xs text-stone-600 space-y-1">
+                            <li>Nama bahan baku yang sudah ada tidak bisa didaftarkan ulang untuk mencegah duplikasi.</li>
+                            <li>Gunakan satuan terkecil (misal: <strong>ml</strong> untuk cairan sirup, <strong>gr</strong> untuk bubuk) agar akurat saat pencatatan pemakaian harian.</li>
+                            <li>Data otomatis tersinkronisasi ke halaman utama untuk Barista dan pemantauan Owner.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-stone-900">Daftar Bahan Baku Terdaftar</h3>
+                            <span class="text-xs text-stone-400">Terbaru di atas</span>
+                        </div>
+                        <div class="overflow-x-auto max-h-64 overflow-y-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="bg-stone-50 sticky top-0 border-b border-stone-200 text-stone-500">
+                                    <tr>
+                                        <th class="py-2 px-3">Nama Bahan</th>
+                                        <th class="py-2 px-3">Kategori</th>
+                                        <th class="py-2 px-3">Stok Awal</th>
+                                        <th class="py-2 px-3">Min. Stok</th>
+                                        <th class="py-2 px-3 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="registeredItemsBody" class="divide-y divide-stone-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL KONFIRMASI TRANSAKSI -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-900" id="confirmModalTitle">Konfirmasi Perubahan Stok</h3>
+                <button type="button" id="closeConfirmModalBtn" class="text-stone-400 hover:text-stone-700 text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-sm text-stone-700" id="confirmModalBody"></div>
+            <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex justify-end gap-2">
+                <button type="button" id="cancelConfirmModalBtn" class="px-3.5 py-1.5 text-xs font-semibold bg-white border border-stone-300 rounded-lg hover:bg-stone-100">
+                    Batal
+                </button>
+                <button type="button" id="confirmActionBtn" class="px-3.5 py-1.5 text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white rounded-lg">
+                    Ya, Simpan Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL BAHAN BAKU -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-900" id="detailModalTitle">Detail Bahan Baku</h3>
+                <button type="button" id="closeDetailModalBtn" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-stone-100 text-stone-500 hover:text-stone-800 text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-sm text-stone-700" id="detailModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL SETTING GEMINI API KEY -->
+    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-900">Konfigurasi Gemini API (Opsional)</h3>
+                <button type="button" id="closeApiModalBtn" class="text-stone-400 hover:text-stone-700 text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-xs text-stone-600 space-y-3">
+                <p>Sistem ini dilengkapi <strong>Smart AI Engine</strong> bawaan yang bekerja otomatis. Jika ingin menghubungkan langsung ke Google Gemini API, masukkan API Key di bawah ini:</p>
+                <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..."
+                       class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                <p id="apiKeyStatus" class="text-emerald-600 font-medium"></p>
+            </div>
+            <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex justify-end gap-2">
+                <button type="button" id="cancelApiModalBtn" class="px-3.5 py-1.5 text-xs font-semibold bg-white border border-stone-300 rounded-lg">Tutup</button>
+                <button type="button" id="btnSaveApiKey" class="px-3.5 py-1.5 text-xs font-semibold bg-stone-900 text-white rounded-lg">Simpan Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONEKSI GOOGLE SHEETS -->
+    <div id="sheetsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-900">Koneksi Database Google Sheets</h3>
+                <button type="button" id="closeSheetsModalBtn" class="text-stone-400 hover:text-stone-700 text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-xs text-stone-600 space-y-3">
+                <p>Tempel <strong>Web App URL</strong> dari Google Apps Script (<code class="bg-stone-100 px-1 rounded">https://script.google.com/macros/s/.../exec</code>) agar semua perangkat membaca dan menulis ke Google Sheets yang sama secara otomatis.</p>
+                <div>
+                    <label for="sheetsUrlInput" class="block font-semibold text-stone-700 mb-1">Web App URL</label>
+                    <input type="url" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
+                           class="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-800">
+                </div>
+                <p id="sheetsModeStatus" class="text-[11px] font-medium text-stone-500"></p>
+            </div>
+            <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex justify-between gap-2">
+                <button type="button" id="btnClearSheetsUrl" class="px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg">Putuskan (Mode Lokal)</button>
+                <div class="flex gap-2">
+                    <button type="button" id="cancelSheetsModalBtn" class="px-3.5 py-1.5 text-xs font-semibold bg-white border border-stone-300 rounded-lg">Tutup</button>
+                    <button type="button" id="btnSaveSheetsUrl" class="px-3.5 py-1.5 text-xs font-semibold bg-stone-900 text-white rounded-lg">Simpan &amp; Sync</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="appToast" class="hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
+        <span id="appToastBody">Berhasil disimpan.</span>
+        <button type="button" id="closeToastBtn" class="text-stone-400 hover:text-white text-base leading-none">&times;</button>
+    </div>
+
+    <script>
+        // =====================================================================
+        // DATA AWAL STOK BAHAN BAKU ZOIA COFFEE
+        // =====================================================================
+        const defaultStockData = [
+            { id: 1, name: "Sirup Hazelnut", unit: "ml", stock: 1400, minStock: 500, category: "Sirup" },
+            { id: 2, name: "Sirup Vanilla", unit: "ml", stock: 800, minStock: 500, category: "Sirup" },
+            { id: 3, name: "Sirup Strawberry", unit: "ml", stock: 350, minStock: 500, category: "Sirup" },
+            { id: 4, name: "Sirup Caramel", unit: "ml", stock: 1400, minStock: 500, category: "Sirup" },
+            { id: 5, name: "Sirup Blue Lagoon", unit: "ml", stock: 70, minStock: 300, category: "Sirup" },
+            { id: 6, name: "Palm Sugar", unit: "ml", stock: 1000, minStock: 500, category: "Pemanis" },
+            { id: 7, name: "Susu UHT Diamond", unit: "pcs", stock: 10, minStock: 6, category: "Dairy" },
+            { id: 8, name: "Susu Oatside", unit: "pcs", stock: 2, minStock: 4, category: "Dairy" },
+            { id: 9, name: "Coffee Beans (House Blend)", unit: "kg", stock: 2, minStock: 1.5, category: "Kopi" },
+            { id: 10, name: "Bubuk Taro", unit: "gr", stock: 100, minStock: 250, category: "Powder" },
+            { id: 11, name: "Bubuk Greentea", unit: "gr", stock: 660, minStock: 250, category: "Powder" },
+            { id: 12, name: "Cup Ice", unit: "roll", stock: 54, minStock: 15, category: "Packaging" },
+            { id: 13, name: "Dimsum", unit: "pack", stock: 0, minStock: 5, category: "Kitchen" },
+            { id: 14, name: "Kentang Goreng", unit: "pack", stock: 4, minStock: 5, category: "Kitchen" }
+        ];
+
+        const defaultLogs = [
+            { time: "08:00", actor: "Barista Shift Pagi", action: "Stok Awal", itemId: null, detail: "Sinkronisasi data stok fisik bar" }
+        ];
+
+        const rolePasswords = {
+            barista: "barista123",
+            owner: "owner123"
+        };
+
+        // Tempel Web App URL Google Apps Script Anda di sini sebelum deploy ke GitHub/Vercel:
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkNnp1beboaW_qrSMumrqWTjZU7r8TbWgnLyd71wFaGaI_Fi62LxAFbyk8U_PG4YojoA/exec";
+
+        // =====================================================================
+        // SAFE STORAGE HELPERS
+        // =====================================================================
+        function safeGetStorage(store, key, fallback) {
+            try {
+                const raw = store.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(store, key, val) {
+            try {
+                store.setItem(key, JSON.stringify(val));
+            } catch (e) {}
+        }
+
+        function safeRemoveStorage(store, key) {
+            try {
+                store.removeItem(key);
+            } catch (e) {}
+        }
+
+        let stockData = safeGetStorage(window.localStorage, 'zoia_stock_data', JSON.parse(JSON.stringify(defaultStockData)));
+        let activityLogs = safeGetStorage(window.localStorage, 'zoia_logs', JSON.parse(JSON.stringify(defaultLogs)));
+        let currentUser = safeGetStorage(window.sessionStorage, 'zoia_active_user', null);
+        let toastTimer = null;
+        let syncIntervalId = null;
+
+        function getSheetsUrl() {
+            if (DEFAULT_APPS_SCRIPT_URL && DEFAULT_APPS_SCRIPT_URL.startsWith('https://')) {
+                return DEFAULT_APPS_SCRIPT_URL;
+            }
+            const saved = safeGetStorage(window.localStorage, 'zoia_sheets_url', '');
+            return (saved && typeof saved === 'string' && saved.startsWith('https://')) ? saved : '';
+        }
+
+        async function syncFromSheets(silent = false) {
+            const url = getSheetsUrl();
+            if (!url) {
+                const syncEl = document.getElementById('lastSyncText');
+                if (syncEl) syncEl.innerText = 'Mode Demo Lokal (Belum terhubung Google Sheets)';
+                return false;
+            }
+            try {
+                const res = await fetch(url, { method: 'GET' });
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.stockData)) {
+                    stockData = data.stockData;
+                    activityLogs = Array.isArray(data.activityLogs) ? data.activityLogs : [];
+                    safeSetStorage(window.localStorage, 'zoia_stock_data', stockData);
+                    safeSetStorage(window.localStorage, 'zoia_logs', activityLogs);
+                    refreshAllViews();
+                    if (!document.getElementById('addItemView').classList.contains('hidden')) {
+                        renderRegisteredItemsTable();
+                    }
+                    const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    const syncEl = document.getElementById('lastSyncText');
+                    if (syncEl) syncEl.innerText = `Tersinkron Google Sheets: ${now} WIB`;
+                    if (!silent) showToast('Data berhasil disinkronkan dari Google Sheets.');
+                    return true;
+                }
+            } catch (err) {
+                if (!silent) showToast('Gagal terhubung ke Google Sheets. Periksa URL atau koneksi internet.');
+            }
+            return false;
+        }
+
+        async function postToSheets(payload) {
+            const url = getSheetsUrl();
+            if (!url) return null;
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data && data.ok) {
+                    stockData = data.stockData;
+                    activityLogs = data.activityLogs;
+                    saveToStorage();
+                    refreshAllViews();
+                    return data;
+                } else if (data && data.error) {
+                    showToast('Error Google Sheets: ' + data.error);
+                    return { ok: false, error: data.error };
+                }
+            } catch (err) {
+                showToast('Gagal mengirim ke Google Sheets. Perubahan disimpan lokal sementara.');
+            }
+            return null;
+        }
+
+        function startSheetsPolling() {
+            if (syncIntervalId) clearInterval(syncIntervalId);
+            if (getSheetsUrl()) {
+                syncFromSheets(true);
+                syncIntervalId = setInterval(() => {
+                    if (currentUser) syncFromSheets(true);
+                }, 8000);
+            }
+        }
+
+        // =====================================================================
+        // MODAL & TOAST HELPERS (VANILLA JS)
+        // =====================================================================
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('appToast');
+            document.getElementById('appToastBody').innerText = message;
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function showInlineError(elId, message) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.innerText = message;
+            el.classList.remove('hidden');
+        }
+
+        function hideInlineError(elId) {
+            const el = document.getElementById(elId);
+            if (el) el.classList.add('hidden');
+        }
+
+        // =====================================================================
+        // INISIALISASI & EVENT LISTENERS
+        // =====================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Role radio change
+            document.querySelectorAll('input[name="roleRadio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const nameInput = document.getElementById('userNameInput');
+                    document.getElementById('nameErrorMsg').classList.add('hidden');
+                    nameInput.placeholder = e.target.value === 'barista'
+                        ? "Masukkan username barista..."
+                        : "Masukkan username owner...";
+                });
+            });
+
+            // Login & Demo quick-fill
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                loginSystem();
+            });
+            document.getElementById('togglePwBtn').addEventListener('click', togglePassword);
+            document.getElementById('btnDemoBarista')?.addEventListener('click', () => fillDemoLogin('barista'));
+            document.getElementById('btnDemoOwner')?.addEventListener('click', () => fillDemoLogin('owner'));
+
+            // Navbar navigation
+            document.getElementById('navBrandBtn').addEventListener('click', showDashboardView);
+            document.getElementById('btnAddBahanNav').addEventListener('click', showAddItemView);
+            document.getElementById('btnBackDashboardNav').addEventListener('click', showDashboardView);
+            document.getElementById('btnCheckInTable').addEventListener('click', showDashboardView);
+            document.getElementById('btnLogout').addEventListener('click', logoutSystem);
+
+            // Barista Tabs
+            document.getElementById('tabUsageBtn').addEventListener('click', () => switchBaristaTab('usage'));
+            document.getElementById('tabUpdateBtn').addEventListener('click', () => switchBaristaTab('update'));
+
+            // Barista forms & hints
+            document.getElementById('usageItemSelect').addEventListener('change', updateFormHints);
+            document.getElementById('updateItemSelect').addEventListener('change', updateFormHints);
+            document.getElementById('formUsage').addEventListener('submit', handleUsageSubmit);
+            document.getElementById('formUpdate').addEventListener('submit', handleUpdateSubmit);
+            document.getElementById('formAddNewItem').addEventListener('submit', handleAddNewItem);
+
+            // Search & Filter
+            document.getElementById('searchStockInput').addEventListener('input', renderStockTable);
+            document.getElementById('filterStatusSelect').addEventListener('change', renderStockTable);
+            document.getElementById('btnFilterCritical').addEventListener('click', filterCritical);
+            document.getElementById('btnResetDemo').addEventListener('click', resetDemoData);
+
+            // AI controls
+            document.getElementById('btnAiBarista').addEventListener('click', () => runAiAnalysis('barista'));
+            document.getElementById('btnRunAiOwner').addEventListener('click', () => runAiAnalysis('owner'));
+            document.getElementById('btnAskAi').addEventListener('click', askCustomAi);
+            document.getElementById('aiCustomQuestion').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    askCustomAi();
+                }
+            });
+            document.getElementById('btnOpenApiModal').addEventListener('click', () => openModal('apiKeyModal'));
+            document.getElementById('btnSaveApiKey').addEventListener('click', saveApiKey);
+
+            // Modal close controls
+            document.getElementById('closeConfirmModalBtn').addEventListener('click', () => closeModal('confirmModal'));
+            document.getElementById('cancelConfirmModalBtn').addEventListener('click', () => closeModal('confirmModal'));
+            document.getElementById('closeDetailModalBtn').addEventListener('click', () => closeModal('detailModal'));
+            document.getElementById('closeApiModalBtn').addEventListener('click', () => closeModal('apiKeyModal'));
+            document.getElementById('cancelApiModalBtn').addEventListener('click', () => closeModal('apiKeyModal'));
+            document.getElementById('closeToastBtn').addEventListener('click', () => document.getElementById('appToast').classList.add('hidden'));
+
+            // Google Sheets Config Modal
+            document.getElementById('btnSheetsConfig').addEventListener('click', () => {
+                const currentUrl = getSheetsUrl();
+                document.getElementById('sheetsUrlInput').value = currentUrl;
+                document.getElementById('sheetsModeStatus').innerText = currentUrl
+                    ? 'Status: Terhubung ke Google Sheets (Auto-sync tiap 8 detik).'
+                    : 'Status: Mode Demo Lokal (data hanya di browser ini).';
+                openModal('sheetsModal');
+            });
+            document.getElementById('closeSheetsModalBtn').addEventListener('click', () => closeModal('sheetsModal'));
+            document.getElementById('cancelSheetsModalBtn').addEventListener('click', () => closeModal('sheetsModal'));
+            document.getElementById('btnSaveSheetsUrl').addEventListener('click', async () => {
+                const val = document.getElementById('sheetsUrlInput').value.trim();
+                if (!val.startsWith('https://')) {
+                    document.getElementById('sheetsModeStatus').innerText = 'URL tidak valid. Harus diawali https://';
+                    return;
+                }
+                safeSetStorage(window.localStorage, 'zoia_sheets_url', val);
+                closeModal('sheetsModal');
+                await syncFromSheets(false);
+                startSheetsPolling();
+            });
+            document.getElementById('btnClearSheetsUrl').addEventListener('click', () => {
+                safeRemoveStorage(window.localStorage, 'zoia_sheets_url');
+                if (syncIntervalId) clearInterval(syncIntervalId);
+                document.getElementById('sheetsUrlInput').value = '';
+                closeModal('sheetsModal');
+                saveToStorage();
+                showToast('Koneksi Google Sheets diputus. Kembali ke Mode Demo Lokal.');
+            });
+            document.getElementById('btnSyncNow').addEventListener('click', () => syncFromSheets(false));
+
+            // Tutup modal saat klik backdrop gelap atau tekan Escape
+            ['confirmModal', 'detailModal', 'apiKeyModal', 'sheetsModal'].forEach(modalId => {
+                const el = document.getElementById(modalId);
+                if (el) {
+                    el.addEventListener('click', (e) => {
+                        if (e.target === el) closeModal(modalId);
+                    });
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    ['confirmModal', 'detailModal', 'apiKeyModal', 'sheetsModal'].forEach(closeModal);
+                }
+            });
+
+            // Pulihkan sesi login terakhir setelah seluruh event listener terpasang
+            if (currentUser) {
+                try {
+                    applyLoggedInState(currentUser.role, currentUser.name);
+                } catch (err) {
+                    currentUser = null;
+                    safeRemoveStorage(window.sessionStorage, 'zoia_active_user');
+                }
+            }
+        });
+
+        function switchBaristaTab(tab) {
+            const usageBtn = document.getElementById('tabUsageBtn');
+            const updateBtn = document.getElementById('tabUpdateBtn');
+            const usagePane = document.getElementById('usagePane');
+            const updatePane = document.getElementById('updatePane');
+
+            if (tab === 'usage') {
+                usageBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-900 text-white transition";
+                updateBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition";
+                usagePane.classList.remove('hidden');
+                updatePane.classList.add('hidden');
+            } else {
+                updateBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-900 text-white transition";
+                usageBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition";
+                updatePane.classList.remove('hidden');
+                usagePane.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 1. SISTEM LOGIN & NAVIGASI VIEW
+        // =====================================================================
+        function fillDemoLogin(role) {
+            document.getElementById(role === 'barista' ? 'roleBarista' : 'roleOwner').checked = true;
+            document.getElementById('userNameInput').value = role === 'barista' ? 'Barista Shift Pagi' : 'Owner Zoia';
+            document.getElementById('passwordInput').value = rolePasswords[role];
+            loginSystem();
+        }
+
+        function togglePassword() {
+            const pwInput = document.getElementById('passwordInput');
+            const btn = document.getElementById('togglePwBtn');
+            if (pwInput.type === "password") {
+                pwInput.type = "text";
+                btn.innerText = "Tutup";
+            } else {
+                pwInput.type = "password";
+                btn.innerText = "Lihat";
+            }
+        }
+
+        function loginSystem() {
+            const selectedRole = document.querySelector('input[name="roleRadio"]:checked').value;
+            const nameInputEl = document.getElementById('userNameInput');
+            const pwInputEl = document.getElementById('passwordInput');
+            const userName = nameInputEl.value.trim();
+            const inputPw = pwInputEl.value;
+
+            const nameErrorMsg = document.getElementById('nameErrorMsg');
+            const pwErrorMsg = document.getElementById('loginErrorMsg');
+
+            if (!userName) {
+                nameErrorMsg.classList.remove('hidden');
+                return;
+            }
+            nameErrorMsg.classList.add('hidden');
+
+            if (inputPw !== rolePasswords[selectedRole]) {
+                pwErrorMsg.classList.remove('hidden');
+                return;
+            }
+
+            pwErrorMsg.classList.add('hidden');
+            pwInputEl.value = '';
+            nameInputEl.value = '';
+
+            currentUser = { role: selectedRole, name: userName };
+            safeSetStorage(window.sessionStorage, 'zoia_active_user', currentUser);
+            applyLoggedInState(selectedRole, userName);
+        }
+
+        function applyLoggedInState(role, userName) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appScreen').classList.remove('hidden');
+
+            const badge = document.getElementById('activeRoleBadge');
+            const btnAddBahan = document.getElementById('btnAddBahanNav');
+
+            if (role === 'barista') {
+                badge.innerText = `Barista: ${userName}`;
+                document.getElementById('baristaPanel').classList.remove('hidden');
+                document.getElementById('ownerPanel').classList.add('hidden');
+                btnAddBahan.classList.remove('hidden');
+            } else {
+                badge.innerText = `Owner: ${userName}`;
+                document.getElementById('ownerPanel').classList.remove('hidden');
+                document.getElementById('baristaPanel').classList.add('hidden');
+                btnAddBahan.classList.add('hidden');
+            }
+
+            showDashboardView();
+            refreshAllViews();
+            startSheetsPolling();
+        }
+
+        function showDashboardView() {
+            document.getElementById('addItemView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+            document.getElementById('btnBackDashboardNav').classList.add('hidden');
+            if (currentUser && currentUser.role === 'barista') {
+                document.getElementById('btnAddBahanNav').classList.remove('hidden');
+            }
+            refreshAllViews();
+        }
+
+        function showAddItemView() {
+            if (!currentUser || currentUser.role !== 'barista') {
+                showToast("Akses Ditolak: Hanya Barista yang dapat menambah bahan baku baru.");
+                return;
+            }
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('addItemView').classList.remove('hidden');
+            document.getElementById('btnAddBahanNav').classList.add('hidden');
+            document.getElementById('btnBackDashboardNav').classList.remove('hidden');
+            hideInlineError('addItemErrorAlert');
+            document.getElementById('addSuccessAlert').classList.add('hidden');
+            renderRegisteredItemsTable();
+        }
+
+        function logoutSystem() {
+            currentUser = null;
+            safeRemoveStorage(window.sessionStorage, 'zoia_active_user');
+            document.getElementById('appScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 2. RENDER DATA & SINKRONISASI REAL-TIME
+        // =====================================================================
+        function saveToStorage() {
+            safeSetStorage(window.localStorage, 'zoia_stock_data', stockData);
+            safeSetStorage(window.localStorage, 'zoia_logs', activityLogs);
+            const syncEl = document.getElementById('lastSyncText');
+            if (syncEl) {
+                const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                syncEl.innerText = getSheetsUrl()
+                    ? `Tersinkron Google Sheets: ${now} WIB`
+                    : `Terakhir diperbarui (Lokal): ${now} WIB`;
+            }
+        }
+
+        function refreshAllViews() {
+            populateSelectDropdowns();
+            renderStockTable();
+            renderStatsAndAlerts();
+            renderLogs();
+            updateFormHints();
+        }
+
+        function populateSelectDropdowns() {
+            const usageSelect = document.getElementById('usageItemSelect');
+            const updateSelect = document.getElementById('updateItemSelect');
+            if (!usageSelect || !updateSelect) return;
+
+            const prevUsageVal = usageSelect.value;
+            const prevUpdateVal = updateSelect.value;
+
+            let optionsHtml = '';
+            stockData.forEach(item => {
+                optionsHtml += `<option value="${item.id}">${item.name} (Sisa: ${item.stock} ${item.unit})</option>`;
+            });
+
+            usageSelect.innerHTML = optionsHtml || `<option value="">Belum ada bahan baku</option>`;
+            updateSelect.innerHTML = optionsHtml || `<option value="">Belum ada bahan baku</option>`;
+
+            if (prevUsageVal && stockData.some(i => String(i.id) === prevUsageVal)) usageSelect.value = prevUsageVal;
+            if (prevUpdateVal && stockData.some(i => String(i.id) === prevUpdateVal)) updateSelect.value = prevUpdateVal;
+        }
+
+        function updateFormHints() {
+            const usageSelect = document.getElementById('usageItemSelect');
+            const updateSelect = document.getElementById('updateItemSelect');
+            if (!usageSelect || !updateSelect) return;
+
+            const usageItem = stockData.find(i => i.id === parseInt(usageSelect.value));
+            if (usageItem) {
+                document.getElementById('usageUnitLabel').innerText = usageItem.unit;
+                document.getElementById('usageCurrentHint').innerText = `Stok tersedia saat ini: ${usageItem.stock} ${usageItem.unit}`;
+            } else {
+                document.getElementById('usageUnitLabel').innerText = 'unit';
+                document.getElementById('usageCurrentHint').innerText = 'Stok tersedia saat ini: -';
+            }
+
+            const updateItem = stockData.find(i => i.id === parseInt(updateSelect.value));
+            if (updateItem) {
+                document.getElementById('updateUnitLabel').innerText = updateItem.unit;
+                document.getElementById('updateCurrentHint').innerText = `Stok tercatat saat ini: ${updateItem.stock} ${updateItem.unit}`;
+            } else {
+                document.getElementById('updateUnitLabel').innerText = 'unit';
+                document.getElementById('updateCurrentHint').innerText = 'Stok tercatat saat ini: -';
+            }
+        }
+
+        function getStockStatus(item) {
+            if (item.stock <= 0) return { label: 'Habis', badgeClass: 'bg-red-100 text-red-700 border border-red-200', code: 'habis' };
+            if (item.stock <= item.minStock) return { label: 'Menipis', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', code: 'menipis' };
+            return { label: 'Aman', badgeClass: 'bg-emerald-100 text-emerald-700 border border-emerald-200', code: 'aman' };
+        }
+
+        function renderStockTable() {
+            const tbody = document.getElementById('stockTableBody');
+            if (!tbody) return;
+
+            const keyword = document.getElementById('searchStockInput').value.toLowerCase();
+            const filterStatus = document.getElementById('filterStatusSelect').value;
+
+            if (stockData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-stone-400">Data stok belum tercatat di sistem.</td></tr>`;
+                return;
+            }
+
+            const filtered = stockData.filter(item => {
+                const status = getStockStatus(item);
+                const matchSearch = item.name.toLowerCase().includes(keyword) || item.category.toLowerCase().includes(keyword);
+                const matchFilter = filterStatus === 'all' ||
+                    (filterStatus === 'kritis' && (status.code === 'habis' || status.code === 'menipis')) ||
+                    (filterStatus === 'aman' && status.code === 'aman');
+                return matchSearch && matchFilter;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-stone-400">Bahan baku tidak ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const status = getStockStatus(item);
+                return `
+                    <tr class="hover:bg-stone-50 transition">
+                        <td class="py-2.5 px-4">
+                            <div class="font-semibold text-stone-900">${item.name}</div>
+                            <div class="text-[11px] text-stone-400">${item.category}</div>
+                        </td>
+                        <td class="py-2.5 px-3 font-bold text-stone-900">${item.stock} <span class="font-normal text-stone-500">${item.unit}</span></td>
+                        <td class="py-2.5 px-3 text-stone-500">${item.minStock} ${item.unit}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${status.badgeClass}">${status.label}</span>
+                        </td>
+                        <td class="py-2.5 px-4 text-right">
+                            <button type="button" class="btn-detail-item px-2.5 py-1 text-xs font-medium border border-stone-300 rounded-lg hover:bg-stone-100 text-stone-700" data-id="${item.id}">
+                                Detail
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.querySelectorAll('.btn-detail-item').forEach(btn => {
+                btn.addEventListener('click', () => showItemDetail(parseInt(btn.dataset.id)));
+            });
+        }
+
+        function renderStatsAndAlerts() {
+            let aman = 0, menipis = 0, habis = 0;
+            const criticalNames = [];
+
+            stockData.forEach(item => {
+                const st = getStockStatus(item);
+                if (st.code === 'aman') aman++;
+                else if (st.code === 'menipis') {
+                    menipis++;
+                    criticalNames.push(`${item.name} (${item.stock} ${item.unit})`);
+                } else {
+                    habis++;
+                    criticalNames.push(`${item.name} (HABIS)`);
+                }
+            });
+
+            document.getElementById('statTotal').innerText = stockData.length;
+            document.getElementById('statAman').innerText = aman;
+            document.getElementById('statMenipis').innerText = menipis;
+            document.getElementById('statHabis').innerText = habis;
+
+            const banner = document.getElementById('stockAlertBanner');
+            if (criticalNames.length > 0) {
+                banner.classList.remove('hidden');
+                document.getElementById('alertBannerText').innerText =
+                    `Terdapat ${criticalNames.length} bahan perlu perhatian: ${criticalNames.slice(0, 3).join(', ')}${criticalNames.length > 3 ? ', dll.' : '.'}`;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function filterCritical() {
+            document.getElementById('filterStatusSelect').value = 'kritis';
+            renderStockTable();
+        }
+
+        function showItemDetail(id) {
+            const item = stockData.find(i => i.id === id);
+            if (!item) return;
+            const status = getStockStatus(item);
+            const itemLogs = activityLogs.filter(l => l.itemId === item.id || l.detail.includes(item.name)).slice(0, 5);
+
+            document.getElementById('detailModalTitle').innerText = item.name;
+            document.getElementById('detailModalBody').innerHTML = `
+                <div class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden text-xs mb-4">
+                    <div class="px-3.5 py-2.5 flex justify-between bg-stone-50"><span class="text-stone-500">Kategori</span><strong>${item.category}</strong></div>
+                    <div class="px-3.5 py-2.5 flex justify-between"><span class="text-stone-500">Stok Saat Ini</span><strong>${item.stock} ${item.unit}</strong></div>
+                    <div class="px-3.5 py-2.5 flex justify-between"><span class="text-stone-500">Batas Minimum Aman</span><strong>${item.minStock} ${item.unit}</strong></div>
+                    <div class="px-3.5 py-2.5 flex justify-between items-center"><span class="text-stone-500">Status</span><span class="px-2 py-0.5 rounded-md font-semibold ${status.badgeClass}">${status.label}</span></div>
+                </div>
+                <div class="text-xs font-bold text-stone-600 mb-2">Riwayat Terakhir Item Ini:</div>
+                ${itemLogs.length > 0 ? `
+                    <ul class="divide-y divide-stone-100 border border-stone-200 rounded-xl text-xs mb-4">
+                        ${itemLogs.map(l => `<li class="px-3 py-2"><span class="inline-block bg-stone-200 text-stone-700 px-1.5 py-0.5 rounded mr-1">${l.time}</span> <strong>${l.actor}:</strong> ${l.detail}</li>`).join('')}
+                    </ul>
+                ` : `<div class="text-xs text-stone-400 italic mb-4">Belum ada riwayat perubahan untuk bahan ini.</div>`}
+                <div class="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                    ${currentUser && currentUser.role === 'barista' ? `
+                        <button type="button" id="btnDeleteFromDetail" class="px-3 py-1.5 text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-lg transition">
+                            Hapus Bahan Baku
+                        </button>
+                    ` : ''}
+                    <button type="button" id="btnCloseDetailFooter" class="px-3.5 py-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg transition">
+                        Tutup
+                    </button>
+                </div>
+            `;
+            const delBtn = document.getElementById('btnDeleteFromDetail');
+            if (delBtn) {
+                delBtn.addEventListener('click', () => {
+                    closeModal('detailModal');
+                    confirmDeleteItem(item.id);
+                });
+            }
+            const closeFooterBtn = document.getElementById('btnCloseDetailFooter');
+            if (closeFooterBtn) {
+                closeFooterBtn.addEventListener('click', () => closeModal('detailModal'));
+            }
+            openModal('detailModal');
+        }
+
+        function confirmDeleteItem(id) {
+            if (!currentUser || currentUser.role !== 'barista') return;
+            const item = stockData.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('confirmModalTitle').innerText = "Hapus Bahan Baku";
+            document.getElementById('confirmModalBody').innerHTML = `
+                <p class="text-xs text-stone-600 mb-2">Apakah Anda yakin ingin menghapus bahan baku berikut dari daftar?</p>
+                <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 space-y-1">
+                    <div><strong>Bahan:</strong> ${item.name} (${item.category})</div>
+                    <div><strong>Sisa Stok Tercatat:</strong> ${item.stock} ${item.unit}</div>
+                </div>
+                <p class="text-[11px] text-stone-500 mt-2">Setelah dihapus, bahan ini tidak akan muncul di daftar dan harus didaftarkan ulang melalui menu Tambah Bahan Baru jika diperlukan kembali.</p>
+            `;
+
+            document.getElementById('confirmActionBtn').onclick = async () => {
+                stockData = stockData.filter(i => i.id !== id);
+                addLog("Hapus Bahan", `Menghapus ${item.name} dari daftar master bahan baku`, id);
+                saveToStorage();
+                refreshAllViews();
+                renderRegisteredItemsTable();
+                closeModal('confirmModal');
+                showToast(`Bahan baku "${item.name}" berhasil dihapus dari daftar.`);
+                await postToSheets({ action: 'delete_item', id, actor: currentUser ? currentUser.name : 'Barista' });
+            };
+
+            openModal('confirmModal');
+        }
+
+        // =====================================================================
+        // 3. UC-01: PENCATATAN PENGGUNAAN STOK (PENGURANGAN)
+        // =====================================================================
+        function handleUsageSubmit(e) {
+            e.preventDefault();
+            hideInlineError('usageFormError');
+
+            const itemId = parseInt(document.getElementById('usageItemSelect').value);
+            const qty = parseFloat(document.getElementById('usageQtyInput').value);
+            const note = document.getElementById('usageNoteInput').value.trim() || "Pemakaian operasional bar";
+            const item = stockData.find(i => i.id === itemId);
+
+            if (!item || isNaN(qty) || qty <= 0) {
+                showInlineError('usageFormError', "Data belum lengkap atau jumlah pemakaian harus lebih dari 0.");
+                return;
+            }
+
+            if (qty > item.stock) {
+                showInlineError('usageFormError', `Pencatatan ditolak: Jumlah pemakaian (${qty} ${item.unit}) melebihi stok tersedia (${item.stock} ${item.unit}).`);
+                return;
+            }
+
+            const newStock = Number((item.stock - qty).toFixed(2));
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Penggunaan Stok";
+            document.getElementById('confirmModalBody').innerHTML = `
+                <p class="text-xs text-stone-500 mb-2">Konfirmasi pencatatan penggunaan bahan baku:</p>
+                <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs space-y-1">
+                    <div><strong>Bahan:</strong> ${item.name}</div>
+                    <div><strong>Pengurangan:</strong> -${qty} ${item.unit}</div>
+                    <div><strong>Sisa Stok Baru:</strong> ${item.stock} &rarr; <strong>${newStock} ${item.unit}</strong></div>
+                    <div><strong>Catatan:</strong> ${note}</div>
+                </div>
+            `;
+
+            document.getElementById('confirmActionBtn').onclick = async () => {
+                item.stock = newStock;
+                addLog("Pemakaian", `${item.name} berkurang ${qty} ${item.unit} (${note})`, item.id);
+                saveToStorage();
+                refreshAllViews();
+                document.getElementById('formUsage').reset();
+                closeModal('confirmModal');
+                showToast(`Pemakaian ${item.name} (-${qty} ${item.unit}) berhasil dicatat.`);
+                await postToSheets({ action: 'usage', id: item.id, qty, note, actor: currentUser ? currentUser.name : 'Barista' });
+            };
+
+            openModal('confirmModal');
+        }
+
+        // =====================================================================
+        // 4. UC-02: PEMBARUAN JUMLAH STOK (RESTOCK / STOCK OPNAME)
+        // =====================================================================
+        function handleUpdateSubmit(e) {
+            e.preventDefault();
+            hideInlineError('updateFormError');
+
+            const itemId = parseInt(document.getElementById('updateItemSelect').value);
+            const updateType = document.getElementById('updateTypeSelect').value;
+            const qty = parseFloat(document.getElementById('updateQtyInput').value);
+            const note = document.getElementById('updateNoteInput').value.trim();
+            const item = stockData.find(i => i.id === itemId);
+
+            if (!item || isNaN(qty) || qty < 0 || (updateType === 'add' && qty === 0)) {
+                showInlineError('updateFormError', "Jumlah stok tidak valid. Masukkan angka yang benar.");
+                return;
+            }
+
+            if (!note) {
+                showInlineError('updateFormError', "Keterangan perubahan wajib diisi.");
+                return;
+            }
+
+            const newStock = updateType === 'add' ? Number((item.stock + qty).toFixed(2)) : Number(qty.toFixed(2));
+            const labelType = updateType === 'add' ? `Penambahan (+${qty} ${item.unit})` : `Koreksi Opname (= ${qty} ${item.unit})`;
+
+            document.getElementById('confirmModalTitle').innerText = "Konfirmasi Pembaruan Stok";
+            document.getElementById('confirmModalBody').innerHTML = `
+                <p class="text-xs text-stone-500 mb-2">Konfirmasi pembaruan jumlah stok:</p>
+                <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs space-y-1">
+                    <div><strong>Bahan:</strong> ${item.name}</div>
+                    <div><strong>Jenis:</strong> ${labelType}</div>
+                    <div><strong>Perubahan Stok:</strong> ${item.stock} &rarr; <strong>${newStock} ${item.unit}</strong></div>
+                    <div><strong>Keterangan:</strong> ${note}</div>
+                </div>
+            `;
+
+            document.getElementById('confirmActionBtn').onclick = async () => {
+                item.stock = newStock;
+                addLog("Pembaruan Stok", `${item.name} diperbarui menjadi ${newStock} ${item.unit} (${note})`, item.id);
+                saveToStorage();
+                refreshAllViews();
+                document.getElementById('formUpdate').reset();
+                closeModal('confirmModal');
+                showToast(`Stok ${item.name} diperbarui menjadi ${newStock} ${item.unit}.`);
+                await postToSheets({ action: 'update', id: item.id, updateType, qty, note, actor: currentUser ? currentUser.name : 'Barista' });
+            };
+
+            openModal('confirmModal');
+        }
+
+        function addLog(action, detail, itemId = null) {
+            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            const actorName = currentUser ? currentUser.name : "Admin";
+            activityLogs.unshift({ time, actor: actorName, action, itemId, detail });
+        }
+
+        function renderLogs() {
+            const list = document.getElementById('activityLogList');
+            if (!list) return;
+            if (activityLogs.length === 0) {
+                list.innerHTML = `<li class="px-4 py-4 text-center text-stone-400">Belum ada riwayat perubahan stok.</li>`;
+                return;
+            }
+            list.innerHTML = activityLogs.map(log => `
+                <li class="px-4 py-2.5 flex justify-between items-start gap-2">
+                    <div>
+                        <span class="inline-block bg-stone-200 text-stone-800 px-1.5 py-0.5 rounded font-semibold mr-1">${log.action}</span>
+                        <strong>${log.actor}:</strong> ${log.detail}
+                    </div>
+                    <span class="text-stone-400 flex-shrink-0 text-[11px]">${log.time}</span>
+                </li>
+            `).join('');
+        }
+
+        function resetDemoData() {
+            document.getElementById('confirmModalTitle').innerText = "Reset Data Awal";
+            document.getElementById('confirmModalBody').innerHTML = `<p class="text-xs text-stone-600">Kembalikan seluruh data stok dan riwayat aktivitas ke kondisi awal demo?</p>`;
+            document.getElementById('confirmActionBtn').onclick = async () => {
+                safeRemoveStorage(window.localStorage, 'zoia_stock_data');
+                safeRemoveStorage(window.localStorage, 'zoia_logs');
+                stockData = JSON.parse(JSON.stringify(defaultStockData));
+                activityLogs = JSON.parse(JSON.stringify(defaultLogs));
+                saveToStorage();
+                refreshAllViews();
+                closeModal('confirmModal');
+                showToast("Data stok berhasil dikembalikan ke kondisi awal.");
+                await postToSheets({ action: 'reset_demo', actor: currentUser ? currentUser.name : 'Admin' });
+            };
+            openModal('confirmModal');
+        }
+
+        // =====================================================================
+        // 5. INTEGRASI AI (HYBRID: GEMINI API + BUILT-IN SMART AI ENGINE)
+        // =====================================================================
+        function saveApiKey() {
+            const key = document.getElementById('geminiApiKeyInput').value.trim();
+            if (key) {
+                safeSetStorage(window.localStorage, 'zoia_gemini_key', key);
+                document.getElementById('apiKeyStatus').innerText = "API Key tersimpan!";
+                closeModal('apiKeyModal');
+                showToast("API Key Gemini berhasil disimpan.");
+            }
+        }
+
+        async function runAiAnalysis(mode) {
+            const apiKey = safeGetStorage(window.localStorage, 'zoia_gemini_key', null);
+            const outputEl = mode === 'owner' ? document.getElementById('aiOwnerOutput') : document.getElementById('aiBaristaOutput');
+
+            outputEl.innerHTML = `<span class="text-amber-700 font-medium">AI sedang menganalisis data stok Zoia Coffee...</span>`;
+
+            if (apiKey) {
+                try {
+                    const prompt = mode === 'owner'
+                        ? `Kamu adalah AI Inventory Advisor untuk kedai kopi "Zoia Coffee". Analisis data stok berikut dan berikan rekomendasi belanja (restock) prioritas dalam bentuk poin singkat bahasa Indonesia:\n${JSON.stringify(stockData)}`
+                        : `Kamu adalah AI Shift Assistant untuk barista Zoia Coffee. Berikan ringkasan singkat 2 kalimat tentang bahan yang kritis saat ini agar barista waspada:\n${JSON.stringify(stockData)}`;
+
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+                    const data = await response.json();
+                    const aiText = data.candidates[0].content.parts[0].text;
+                    outputEl.innerHTML = aiText.replace(/\n/g, '<br>');
+                    return;
+                } catch (err) {}
+            }
+
+            setTimeout(() => {
+                const habisItems = stockData.filter(i => i.stock <= 0);
+                const menipisItems = stockData.filter(i => i.stock > 0 && i.stock <= i.minStock);
+
+                if (mode === 'barista') {
+                    if (habisItems.length === 0 && menipisItems.length === 0) {
+                        outputEl.innerHTML = `<span class="text-emerald-700 font-semibold">AI Insight:</span> Semua bahan baku di bar dalam kondisi aman untuk operasional shift ini.`;
+                    } else {
+                        const list = [...habisItems, ...menipisItems].map(i => `${i.name} (${i.stock} ${i.unit})`).join(', ');
+                        outputEl.innerHTML = `<span class="text-red-700 font-semibold">AI Shift Alert:</span> Harap info ke kasir/pelanggan bahwa stok berikut terbatas/habis: <strong>${list}</strong>. Pastikan setiap pemakaian langsung dicatat.`;
+                    }
+                } else {
+                    let html = `<div class="font-bold text-stone-900 mb-2">Hasil Analisis AI Zoia Coffee:</div><ul class="list-disc pl-4 space-y-1.5">`;
+
+                    if (habisItems.length > 0) {
+                        html += `<li class="text-red-700"><strong>Prioritas Darurat (Stok Habis):</strong> Segera lakukan pembelian <u>${habisItems.map(i => `${i.name} (saran beli: ${i.minStock * 2} ${i.unit})`).join(', ')}</u> agar menu terkait dapat kembali dijual.</li>`;
+                    }
+                    if (menipisItems.length > 0) {
+                        html += `<li class="text-amber-800"><strong>Prioritas Restock Minggu Ini:</strong> <u>${menipisItems.map(i => `${i.name} (sisa ${i.stock} ${i.unit}, saran tambah +${i.minStock * 2} ${i.unit})`).join(', ')}</u> sudah berada di bawah batas aman.</li>`;
+                    }
+                    if (habisItems.length === 0 && menipisItems.length === 0) {
+                        html += `<li class="text-emerald-700">Seluruh stok bahan baku berada di atas batas minimum. Belum diperlukan belanja tambahan mendadak.</li>`;
+                    }
+
+                    html += `<li class="text-stone-500"><strong>Status Sistem:</strong> Total ${stockData.length} item bahan baku terpantau sinkron secara real-time.</li></ul>`;
+                    outputEl.innerHTML = html;
+                }
+            }, 350);
+        }
+
+        async function askCustomAi() {
+            const inputEl = document.getElementById('aiCustomQuestion');
+            const question = inputEl.value.trim();
+            if (!question) return;
+
+            const outputEl = document.getElementById('aiOwnerOutput');
+            outputEl.innerHTML = `<span class="text-amber-700">AI sedang mencari jawaban...</span>`;
+
+            const apiKey = safeGetStorage(window.localStorage, 'zoia_gemini_key', null);
+            if (apiKey) {
+                try {
+                    const prompt = `Data stok Zoia Coffee saat ini: ${JSON.stringify(stockData)}. Jawab pertanyaan Owner ini secara singkat & jelas: "${question}"`;
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+                    const data = await response.json();
+                    outputEl.innerHTML = `<strong>Q: ${question}</strong><br><br>${data.candidates[0].content.parts[0].text.replace(/\n/g, '<br>')}`;
+                    inputEl.value = '';
+                    return;
+                } catch (e) {}
+            }
+
+            setTimeout(() => {
+                const q = question.toLowerCase();
+                const matchedItems = stockData.filter(item =>
+                    q.includes(item.name.toLowerCase()) ||
+                    q.includes(item.category.toLowerCase()) ||
+                    item.name.toLowerCase().split(' ').some(w => w.length > 3 && q.includes(w))
+                );
+
+                let reply = "";
+                if (matchedItems.length > 0) {
+                    reply = "Berdasarkan data stok saat ini:<br>" + matchedItems.map(i => `• <strong>${i.name}</strong>: sisa ${i.stock} ${i.unit} (Status: ${getStockStatus(i).label})`).join('<br>');
+                } else if (q.includes("habis") || q.includes("kurang") || q.includes("beli") || q.includes("restock")) {
+                    const kritis = stockData.filter(i => i.stock <= i.minStock);
+                    reply = kritis.length > 0
+                        ? "Bahan yang perlu segera dibeli: " + kritis.map(i => `<strong>${i.name}</strong> (${i.stock} ${i.unit})`).join(', ')
+                        : "Saat ini tidak ada bahan baku yang habis atau menipis.";
+                } else if (q.includes("aman")) {
+                    const aman = stockData.filter(i => i.stock > i.minStock);
+                    reply = `Terdapat ${aman.length} item berstatus aman, di antaranya: ${aman.slice(0, 5).map(i => i.name).join(', ')}.`;
+                } else {
+                    reply = `Saat ini tercatat ${stockData.length} jenis bahan baku di Zoia Coffee. Ada ${stockData.filter(i => i.stock <= i.minStock).length} item yang stoknya menipis/habis dan butuh perhatian restock.`;
+                }
+
+                outputEl.innerHTML = `<div class="mb-1 text-stone-400"><em>Pertanyaan: "${question}"</em></div><div>${reply}</div>`;
+                inputEl.value = '';
+            }, 300);
+        }
+
+        // =====================================================================
+        // 6. MODUL TAMBAH BAHAN BAKU BARU
+        // =====================================================================
+        function handleAddNewItem(e) {
+            e.preventDefault();
+            hideInlineError('addItemErrorAlert');
+
+            const name = document.getElementById('newItemName').value.trim();
+            const category = document.getElementById('newItemCategory').value;
+            const unit = document.getElementById('newItemUnit').value;
+            const stock = parseFloat(document.getElementById('newItemStock').value);
+            const minStock = parseFloat(document.getElementById('newItemMin').value);
+
+            if (!name || isNaN(stock) || stock < 0 || isNaN(minStock) || minStock < 1) {
+                showInlineError('addItemErrorAlert', "Lengkapi semua kolom wajib dengan angka yang valid (Batas minimum minimal 1).");
+                return;
+            }
+
+            const isDuplicate = stockData.some(item => item.name.toLowerCase() === name.toLowerCase());
+            if (isDuplicate) {
+                showInlineError('addItemErrorAlert', `Bahan baku "${name}" sudah terdaftar di sistem! Gunakan menu Perbarui Stok di dashboard jika ingin menambah jumlahnya.`);
+                return;
+            }
+
+            const newId = stockData.length > 0 ? Math.max(...stockData.map(i => i.id)) + 1 : 1;
+
+            stockData.push({ id: newId, name, unit, stock, minStock, category });
+
+            addLog("Bahan Baru", `Menambahkan item baru: ${name} (${stock} ${unit})`, newId);
+            saveToStorage();
+            renderRegisteredItemsTable();
+
+            const successAlert = document.getElementById('addSuccessAlert');
+            document.getElementById('addSuccessText').innerHTML = `<strong>Berhasil!</strong> Bahan baku <strong>${name}</strong> (${stock} ${unit}) telah disimpan.`;
+            successAlert.classList.remove('hidden');
+
+            e.target.reset();
+            showToast(`Bahan baru "${name}" berhasil ditambahkan.`);
+            postToSheets({ action: 'add_item', name, category, unit, stock, minStock, actor: currentUser ? currentUser.name : 'Barista' });
+        }
+
+        function renderRegisteredItemsTable() {
+            const tbody = document.getElementById('registeredItemsBody');
+            const badge = document.getElementById('totalRegisteredBadge');
+            if (!tbody) return;
+
+            if (badge) {
+                badge.innerText = `Total Terdaftar: ${stockData.length} Item`;
+            }
+
+            const reversedList = [...stockData].reverse();
+            tbody.innerHTML = reversedList.map(item => `
+                <tr class="hover:bg-stone-50">
+                    <td class="py-2 px-3 font-semibold text-stone-900">${item.name}</td>
+                    <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-stone-200 text-stone-700 font-medium">${item.category}</span></td>
+                    <td class="py-2 px-3">${item.stock} ${item.unit}</td>
+                    <td class="py-2 px-3 text-stone-500">${item.minStock} ${item.unit}</td>
+                    <td class="py-2 px-3 text-right">
+                        <button type="button" class="btn-del-reg px-2 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50 rounded border border-red-200" data-id="${item.id}">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            tbody.querySelectorAll('.btn-del-reg').forEach(btn => {
+                btn.addEventListener('click', () => confirmDeleteItem(parseInt(btn.dataset.id)));
+            });
+        }
+    </script>
+</body>
+</html>
